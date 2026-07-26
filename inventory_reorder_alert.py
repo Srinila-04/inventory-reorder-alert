@@ -1,3 +1,4 @@
+import os
 import csv
 
 INPUT_FILE = "stock.csv"
@@ -77,8 +78,8 @@ else:
 # ----------------------------
 # Export CSV Report
 # ----------------------------
-
-with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as file:
+file_exists = os.path.exists(OUTPUT_FILE)
+with open(OUTPUT_FILE, "a", newline="", encoding="utf-8") as file:
     fieldnames = [
         "Item",
         "Current Quantity",
@@ -88,7 +89,9 @@ with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as file:
     ]
 
     writer = csv.DictWriter(file, fieldnames=fieldnames)
-    writer.writeheader()
+     # Write header only once
+    if not file_exists:
+        writer.writeheader()
     writer.writerows(restock_items)
 
 print(f"\nCSV report saved as '{OUTPUT_FILE}'")
